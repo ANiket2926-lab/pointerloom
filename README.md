@@ -1,10 +1,12 @@
 # Pointerloom
 
+[![Windows and Linux checks](https://github.com/ANiket2926-lab/pointerloom/actions/workflows/desktop.yml/badge.svg?branch=main)](https://github.com/ANiket2926-lab/pointerloom/actions/workflows/desktop.yml)
+
 **See where your desktop assistant will click before you let it click.**
 
 Type or dictate a task on Windows or Linux. Pointerloom can show a plan, mark the next step on a screenshot, or use the mouse and keyboard in the foreground app. Start with the offline demo. It needs no account, model, or API key.
 
-[Quick start](#quick-start) · [Connect a model](#connect-a-model) · [Privacy and control](SECURITY.md) · [Contribute](CONTRIBUTING.md) · [MIT license](LICENSE)
+[Quick start](#quick-start) · [Releases](https://github.com/ANiket2926-lab/pointerloom/releases) · [Connect a model](#connect-a-model) · [Privacy and control](SECURITY.md) · [Contribute](CONTRIBUTING.md) · [MIT license](LICENSE)
 
 ![Pointerloom on Linux previewing a search for field notes. The sample screen marks the search box and the activity pane lists the planned click and text.](docs/preview.png)
 
@@ -51,11 +53,13 @@ For a first live test, open a blank editor. Choose **Quick commands · offline**
 
 ## Platform status
 
+[Automated checks](https://github.com/ANiket2926-lab/pointerloom/actions/runs/49708187522) passed on Ubuntu and Windows with Python 3.11 and 3.14. The checks install the Python package and exercise the offline demo.
+
 | Environment | Current support |
 | --- | --- |
 | Linux X11 | Capture and foreground control tested on a virtual X11 desktop. Drive needs XTEST and XInput 2.1+. |
 | Linux Wayland | Preview an image or use a compatible screenshot portal. Tk needs XWayland. Drive is disabled. |
-| Windows x64 | Display capture and foreground input adapters included. The portable build was cross-compiled and checked structurally. Native testing is welcome. |
+| Windows x64 | Windows runners tested display detection, event filtering, and input mapping. Live typing into desktop apps and the unsigned portable executable still need hands-on testing. |
 
 The demo and Quick commands run without a model. Screen understanding needs a vision model. This edition does not include background app control or an always-on microphone.
 
