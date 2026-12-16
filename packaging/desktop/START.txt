@@ -1,0 +1,71 @@
+POINTERLOOM DESKTOP   |   Windows and Linux x64
+Based on Freefall 0.2.0. Independent portable build. MIT license.
+
+FIRST RUN
+
+Windows 10/11 x64
+Extract the whole ZIP to a local folder. Open Pointerloom.exe. Keep the
+runtime folder next to it. The app is unsigned. No administrator rights
+or system Python installation are needed. Check.cmd runs local checks,
+including one screen capture, without clicking or sending data.
+
+Linux x86-64
+Extract the tar.gz file and open Pointerloom inside the extracted Pointerloom
+folder. In a terminal, run ./Pointerloom from that folder. Keep _internal
+beside it. For a local check, run ./Pointerloom --self-test. Add
+--screen-check on X11 to test capture and the input monitor.
+
+Use a graphical glibc-based Linux desktop with X11 libraries. On Wayland,
+the interface needs XWayland. Select Choose via desktop portal for an
+interactive screenshot where supported, or load one with Image. Live
+control requires an X11 login with XTEST and XInput 2.1 or later.
+Microphone input needs the host ALSA and JACK client libraries.
+
+TRY IT
+
+1. Leave Demo and Sample screen selected. Click Preview plan. This uses
+   a bundled image and a fixed script. It never moves your pointer.
+2. Choose Quick commands for offline requests such as "scroll down",
+   "next tab", "press ctrl+f" or "type hello". Choose a display.
+3. For open-ended requests, choose a provider and select Set up. Enter
+   a vision-capable model ID available on your account or local server.
+   Model names are editable examples. No model weights or keys ship here.
+4. Dry run previews the first plan. Guide shows instructions and marks
+   on the screenshot. Enlarge opens the captured image in a larger view.
+5. Drive sends real mouse and keyboard input. Approve the run, then
+   focus the intended app within 3 seconds. Keyboard input goes to the
+   foreground app, even if it is on another monitor. Press Esc twice
+   to stop. Manual input also stops an active run outside confirmations.
+   Stay present, check each prompt and try a blank editor first.
+
+VOICE AND PRIVACY
+
+Voice settings lets you choose local Whisper, OpenAI or Gemini. Record
+voice starts after confirmation. Finish transcribes up to 60 seconds.
+Review the text and choose a mode before running. Local Whisper needs
+a separate server at http://127.0.0.1:8178/v1 with an audio/transcriptions
+endpoint. A hosted speech service receives the audio.
+
+A model may receive the entire selected display, including other apps,
+and your request. Close sensitive windows first. Drive uses repeated
+captures. Dry run and Guide use one screenshot. A hosted provider may
+bill your account. The desktop app keeps activity and keys in memory.
+Your desktop's portal may save a screenshot to disk. Use Clear to remove
+the current preview and activity. Closing Pointerloom forgets pasted keys.
+
+The demo and Quick commands work offline. For local model planning use
+Ollama (localhost:11434/v1) or LM Studio (localhost:1234/v1) with a
+running vision model. Set POINTERLOOM_OPENAI_COMPATIBLE_BASE_URL to change
+the compatible provider endpoint (default localhost:8000/v1). Review
+the displayed endpoint before sharing a screenshot or key.
+
+LIMITS
+
+There is no macOS menu bar, background accessibility mode, private window
+capture, always-on voice or auto-updater in this desktop package. On X11
+text entry uses characters available on the keyboard's first layout with
+or without Shift. Unsupported text is refused before it is typed. On
+Windows, normal apps cannot drive higher-privilege windows.
+
+To uninstall, close Pointerloom and remove the extracted folder. For changes
+and source build instructions see CONTRIBUTING.md in the source archive.

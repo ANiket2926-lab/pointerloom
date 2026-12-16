@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pointerloom"
+version = "0.1.0a1"
+description = "Preview desktop actions and control Windows or Linux by text or voice."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE", "NOTICE.md"]
+keywords = ["desktop-automation", "computer-use", "voice-control", "x11", "ollama"]
+dependencies = [
+  "httpx>=0.28,<1",
+  "Pillow>=11.3,<14",
+  "mss>=10.1,<11",
+  "sounddevice>=0.5,<1",
+  "python-xlib>=0.33; sys_platform == 'linux'",
+  "dbus-next>=0.2.3; sys_platform == 'linux'",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8,<10"]
+
+[project.gui-scripts]
+pointerloom = "pointerloom.desktop:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"pointerloom.desktop" = ["example.png"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
